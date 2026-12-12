@@ -41,6 +41,16 @@ nnapp open
 
 `open` uses Xcode by default and also opens the project folder in the terminal. Xcode project detection prefers a `.xcworkspace`, then a `.xcodeproj`, then `Package.swift`.
 
+### Clone a project from GitHub
+
+To register a project from GitHub, install the GitHub CLI with `brew install gh` and sign in with `gh auth login`.
+
+**After registration, nnapp automatically adds required marketplaces and installs missing Claude Code plugins enabled in the repository's `.claude/settings.json`.** Pass `--no-plugins` to skip both steps.
+
+Run `nnapp clone owner/name` with the repository's owner and name, or run `nnapp clone` to choose from your repositories. The picker shows repositories pushed to in the past year. Use `nnapp clone --all` to include older ones.
+
+Choose a category, then confirm registration. If you decline, nnapp moves the cloned folder to the Trash.
+
 ## Everyday use
 
 Pass a registered project name or shortcut to open it directly:
@@ -56,6 +66,9 @@ You can attach tags when registering a project with `nnapp add --tag work`. Use 
 
 | Command | Purpose |
 | --- | --- |
+| `nnapp shortcut set` / `nnapp shortcut remove` | Set, replace, or clear a project's shortcut. |
+| `nnapp link set` / `nnapp link remove` | Add a named link, update its URL, or remove it. |
+| `nnapp tag add` / `nnapp tag remove` | Add or remove one or more tags on a registered project. |
 | `nnapp finder` | Open a registered project's folder in Finder. |
 | `nnapp path` | Print and copy a project's folder path. |
 | `nnapp remote` | Open a project's Git repository page in the browser. |
