@@ -45,6 +45,10 @@ nnapp open
 
 To register a project from GitHub, install the GitHub CLI with `brew install gh` and sign in with `gh auth login`.
 
+After registering a clone, nnapp automatically runs `npm install` in each folder with a `package.json` and no `node_modules` directory. It checks the repository root and up to three levels of subfolders, skipping hidden folders and `node_modules`. The `--no-plugins` flag does not skip npm installs.
+
+`nnapp open` runs the same installs only when it clones a missing project. If an install fails, nnapp continues with the remaining folders and shows a retry command for each failure. `nnapp open` still opens the project.
+
 **After registration, nnapp automatically adds required marketplaces and installs missing Claude Code plugins enabled in the repository's `.claude/settings.json`.** Pass `--no-plugins` to skip both steps.
 
 Run `nnapp clone owner/name` with the repository's owner and name, or run `nnapp clone` to choose from your repositories. The picker shows repositories pushed to in the past year. Use `nnapp clone --all` to include older ones.
