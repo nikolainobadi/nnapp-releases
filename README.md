@@ -14,6 +14,16 @@ Requires macOS 15 or later and Homebrew. Install Xcode or VS Code to use the cor
 brew install nikolainobadi/nn/nnapp
 ```
 
+### Update
+
+In interactive terminal sessions, Homebrew installations of nnapp check for newer minor and major releases in the background. After a successful command, nnapp may offer an update and runs Homebrew only after you confirm. In assume-yes mode, nnapp prints the upgrade command for you to run.
+
+To update manually or retry a failed upgrade, run:
+
+```sh
+brew update && brew upgrade nikolainobadi/nn/nnapp
+```
+
 ## Get started
 
 Choose an existing folder to hold your projects:
